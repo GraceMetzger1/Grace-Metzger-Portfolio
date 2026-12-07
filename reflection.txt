@@ -1,0 +1,28 @@
+Question #1
+
+Sentinel nodes remove special cases when inserting or deleting nodes at the front or back of the list.
+Since the header and the trailer are always present, there is always a node before and after every real node.
+Without a header sentinel insertFirst would need to check whether the list is empty before inserting.
+
+Question #2
+
+Making insertBetween protected prevents outside code from having teh ability to change the list structure.
+Only classes that inherit from DoublyLinkedList can use these operations.
+This helps protect the list from accidental errors breaking the program and keeps links consistent.
+
+Question #3
+
+When a LinkedDeque object is created the DoublyLinkedList constructor automatically runs first and creates the header and trailer senteials.
+When the object is destroyed DoublyLinkedList destructor automatically runs and deletes all nodes including the sentinels.
+This allows LinkedDeque to reuse the base class code.
+
+Question #4
+
+ArrayDeque treats the vector like a circular array so the addFirst only moves the front index and inserts the new value there.
+No elements need to be shifted because during the resize the elemnts are copied to the start of the new vector so they remain in the correct order and the front index can be zero.
+
+Question #5
+
+LinkedDeque is good for adding and removing elements because it doesn't need to resize.
+However, each element requires ArrayDeque is more memory efficent because elements are stored in a vector.
+It occasionally needs to resize and copy elements when it grows or shrinks so the storage can also improve preformance.
